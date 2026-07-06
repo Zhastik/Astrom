@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+  <h1>{{ title }}</h1>
+
+  {% if errors %}
+    <div class="errors" role="alert">
+      <strong>Проверьте форму:</strong>
+      <ul>
+        {% for error in errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form class="employee-form" method="post" action="{{ action_url }}" enctype="multipart/form-data">
+    <label class="form-row">
+      <span>Фамилия:<b>*</b></span>
+      <input type="text" name="last_name" value="{{ form.last_name }}" required maxlength="80" autocomplete="family-name">
+    </label>
+
+    <label class="form-row">
+      <span>Имя:<b>*</b></span>
+      <input type="text" name="first_name" value="{{ form.first_name }}" required maxlength="80" autocomplete="given-name">
+    </label>
+
+    <label class="form-row">
+      <span>Отчество:</span>
+      <input type="text" name="middle_name" value="{{ form.middle_name }}" maxlength="80" autocomplete="additional-name">
+    </label>
+
+    <label class="form-row">
+      <span>Телефон:</span>
+      <input type="tel" name="phone" value="{{ form.phone }}" placeholder="+79254455667" maxlength="30" autocomplete="tel">
+    </label>
+
+    <label class="form-row">
+      <span>Дата рождения:<b>*</b></span>
+      <input type="date" name="birth_date" value="{{ form.birth_date }}" required>
+    </label>
+
+    <label class="form-row">
+      <span>Пол:<b>*</b></span>
+      <select name="gender" required>
+        <option value="" {% if not form.gender %}selected{% endif %}>Выберите пол</option>
+        <option value="male" {% if form.gender == Gender.male.value %}selected{% endif %}>Муж</option>
+        <option value="female" {% if form.gender == Gender.female.value %}selected{% endif %}>Жен</option>
+      </select>
+    </label>
+
+    {% if employee and employee.photo_filename %}
+      <div class="form-row current-photo-row">
+        <span>Текущее фото:</span>
+        <img class="photo-preview" src="{{ url_for('static', path='uploads/' ~ employee.photo_filename) }}" alt="Текущее фото">
+      </div>
+    {% endif %}
+
+    <label class="form-row">
+      <span>Фото:</span>
+      <input class="file-input" type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/gif">
+    </label>
+    <p class="hint">Макс размер фото 200 КБ</p>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">Сохранить</button>
+      <a class="btn btn-light" href="/employees">Отмена</a>
+    </div>
+
+    <p class="required-note"><b>*</b> обязательные поля</p>
+  </form>
+</section>
+{% endblock %}
